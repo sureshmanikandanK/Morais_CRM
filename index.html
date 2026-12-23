@@ -1136,7 +1136,8 @@ const ARTIFACT_URL = "https://claude.ai/artifact/THdRvBfxP2t9efheiC3TjV";
    Inside the Claude preview the page runs on a sandbox address, so it falls back to the artifact link. */
 const PUBLIC_URL = (() => { try {
   const l = location;
-  if (/^https?:$/.test(l.protocol) && !/(claude|anthropic|usercontent|localhost|127\.0\.0\.1)/i.test(l.hostname)) return l.origin + l.pathname;
+  const sandbox = /(^|\.)(claude\.ai|claudeusercontent\.com|anthropic\.com|claude\.site)$/i.test(l.hostname) || /usercontent/i.test(l.hostname);
+  if (/^https?:$/.test(l.protocol) && !sandbox) return l.origin + l.pathname;
 } catch (e) {} return ARTIFACT_URL; })();
 const trackToken = r => "track-" + r.id.replace("CR-", "cr") + "-" + (hash(r.id + "morais-track") * 7919 % 46655 + 1296).toString(36);
 const trackUrl = r => PUBLIC_URL + "#" + trackToken(r);
