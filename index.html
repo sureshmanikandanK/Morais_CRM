@@ -1131,7 +1131,13 @@ async function downloadRequirementSheet(f, btn, forCustomer){
 const sheetBtn = (cls = "btn") => `<button class="${cls}" type="button" data-act="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Requirement sheet (PDF)</button>`;
 
 /* ---------- Customer tracking link (public page, no sign-in) ---------- */
-const PUBLIC_URL = "https://claude.ai/artifact/THdRvBfxP2t9efheiC3TjV";
+const ARTIFACT_URL = "https://claude.ai/artifact/THdRvBfxP2t9efheiC3TjV";
+/* On a real site (Vercel, Morais's own domain) the link uses that site's address.
+   Inside the Claude preview the page runs on a sandbox address, so it falls back to the artifact link. */
+const PUBLIC_URL = (() => { try {
+  const l = location;
+  if (/^https?:$/.test(l.protocol) && !/(claude|anthropic|usercontent|localhost|127\.0\.0\.1)/i.test(l.hostname)) return l.origin + l.pathname;
+} catch (e) {} return ARTIFACT_URL; })();
 const trackToken = r => "track-" + r.id.replace("CR-", "cr") + "-" + (hash(r.id + "morais-track") * 7919 % 46655 + 1296).toString(36);
 const trackUrl = r => PUBLIC_URL + "#" + trackToken(r);
 const CUST_STEPS = [["Request received","We have recorded the changes you asked for."],["Design & mood board","Choosing your mood board; our architects and MEP engineers check each change and update the drawings."],["Quotation","Our quantity surveyor prices the changes."],["Approvals","Your confirmation, then sign-off by the Morais team."],["Payment","Payment for the changes, if any is due."],["Ready for work","The approved scope, drawings and quotation go to the site team."],["Work in progress","The site team carries out your changes."],["Quality check","Each change is checked against the approved drawings."],["Handed over","Your changes are complete and verified."]];
