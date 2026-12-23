@@ -310,6 +310,128 @@ main > *{animation:rise .35s cubic-bezier(.2,.8,.2,1) backwards}
   body.auth #toast{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
 }
 td b,td .chip,.nowrap{white-space:nowrap}
+.confirm{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;margin:0 0 12px;border-radius:12px;background:color-mix(in srgb,var(--act) 10%,transparent);border:1px solid color-mix(in srgb,var(--act) 40%,transparent)}
+.confirm.sent{background:color-mix(in srgb,var(--ok) 9%,transparent);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.confirm > div{flex:1 1 260px;min-width:0}
+.confirm p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.page-head .actions{align-items:center}
+body.public .side,body.public .topbar,body.public .bottomnav{display:none!important}
+body.public .app{grid-template-columns:minmax(0,1fr);padding:0}
+body.public main{padding:0}
+.trk{width:min(780px,100%);margin:0 auto;padding:0 14px 28px;display:flex;flex-direction:column;gap:14px}
+.trk-staff{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--info) 12%,transparent);border:1px solid color-mix(in srgb,var(--info) 35%,transparent);font-size:13.5px;font-weight:600}
+.trk-hero{margin:0 -14px;padding:22px 20px 26px;color:#fff;background:linear-gradient(180deg,rgba(6,9,20,.45),rgba(6,9,20,.82)),#1b2333 var(--loginbg) center 35%/cover no-repeat;border-radius:0 0 22px 22px}
+.trk-hero .logo{width:120px;background-image:var(--logo-d)}
+.trk-hero h1{color:#fff;margin-top:6px}
+.trk-hero p{margin:4px 0 0;color:rgba(255,255,255,.86);font-size:14px}
+.trk-hi{margin-top:16px!important;font-weight:700;color:#FFD27A!important;font-size:15px!important}
+.trk-now h2{font-size:24px;font-stretch:85%;margin:2px 0 6px}
+.trk-next{margin:0 0 12px;font-size:16px}
+.trk-bar{height:9px}
+.trk-bar i{background:var(--act)}
+.trk-steps{list-style:none;margin:8px 0 0;padding:0}
+.trk-steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:0 0 14px;position:relative}
+.trk-steps li::before{content:"";position:absolute;left:13px;top:28px;bottom:2px;width:2px;background:var(--stroke)}
+.trk-steps li:last-child::before{display:none}
+.trk-steps li.done::before{background:var(--ok)}
+.trk-steps .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--track);color:var(--muted)}
+.trk-steps li.done .dot{background:var(--ok);color:#fff}
+.trk-steps li.cur .dot{background:var(--act);color:var(--on-act);box-shadow:0 0 0 4px color-mix(in srgb,var(--act) 25%,transparent)}
+.trk-steps b{display:block;font-size:15px;line-height:1.3;padding-top:3px}
+.trk-steps small{color:var(--muted);font-size:13px}
+.trk-steps li.cur small{color:var(--act);font-weight:700}
+.trk-item{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--stroke)}
+.trk-item:first-of-type{border-top:0}
+.trk-item > div{flex:1 1 220px;min-width:0}
+.trk-item p{margin:1px 0 0;font-weight:600}
+.trk-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.trk-photo{aspect-ratio:16/10;margin-top:6px}
+.trk-amt{font-size:30px;font-stretch:72%;font-weight:830;line-height:1.1;margin-top:4px}
+.trk-dl{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.trk-dl > div{flex:1 1 240px;min-width:0}
+.trk-foot{text-align:center;color:var(--muted);font-size:12.5px;margin:4px 0 0}
+/* Customer tracking page: same glass look as the rest of the CRM */
+.tk{width:min(1320px,100%);margin:0 auto;padding:10px 16px 24px;display:flex;flex-direction:column;gap:12px}
+.tk-top{grid-column:1/-1;order:-2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 10px;margin-bottom:-6px;border-bottom:1px solid var(--stroke)}
+.tk-logo{width:70px;aspect-ratio:1.667;background:var(--logo) left center/contain no-repeat}
+.tk-id{font-size:12.5px;font-weight:700;color:var(--muted);padding:4px 11px;border-radius:99px;background:var(--track)}
+.tk-hero{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.25fr);gap:22px;align-items:center;padding:16px 20px;border-radius:18px;color:var(--text);background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid var(--stroke);box-shadow:var(--shadow)}
+.tk-brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tk-brand .tk-logo{width:62px;flex:none}
+.tk-hi{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:650;color:var(--ok);font-size:13px}
+.tk-hi::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.tk-hero h1{font-size:clamp(22px,2.2vw,30px);font-stretch:82%;line-height:1.1;margin:4px 0 6px}
+.tk-hero h1 span{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:9px;background:var(--track);font-size:.58em;vertical-align:middle;font-stretch:100%;color:var(--text)}
+.tk-meta{display:flex;flex-wrap:wrap;gap:6px}
+.tk-meta span{font-size:12.5px;font-weight:620;padding:3px 10px;border-radius:99px;background:var(--track);color:var(--muted)}
+.tk-now{margin:0;padding:12px 14px;border-radius:12px;align-self:stretch;display:flex;align-items:center;gap:14px;background:color-mix(in srgb,var(--act) 10%,transparent);border:1px solid color-mix(in srgb,var(--act) 38%,transparent); }
+.tk-now-l{display:inline-block;font-size:11.5px;font-weight:800;color:var(--on-act);background:var(--act);border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+.tk-now-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.tk-now .tk-now-l{align-self:flex-start;margin:0 0 4px}
+.tk-biglogo{order:-1;width:190px;aspect-ratio:1.667;background:var(--logo) center/contain no-repeat;align-self:center}
+.tk-now b{font-size:18px;font-stretch:88%}
+.tk-now p{margin:4px 0 0;color:var(--text);font-size:14.5px}
+.tk-ring{--p:0;flex:none;width:84px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--act) calc(var(--p) * 1%),var(--track) 0)}
+.tk-ring > div{width:66px;aspect-ratio:1;border-radius:50%;background:var(--bg);display:grid;place-items:center;align-content:center;text-align:center}
+.tk-ring b{font-size:24px;font-stretch:70%;font-weight:830;line-height:1;color:var(--text)}
+.tk-ring b small{font-size:12px;color:var(--muted);margin-left:2px}
+.tk-ring span{font-size:11px;color:var(--muted);margin-top:2px}
+.tk-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tk-tile{padding:10px 14px;border-radius:16px;background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid var(--stroke);box-shadow:var(--shadow);min-width:0}
+.tk-tile span{display:block;font-size:12.5px;color:var(--muted);font-weight:620}
+.tk-tile b{display:block;font-size:20px;font-stretch:74%;font-weight:830;margin-top:2px;line-height:1.2}
+.tk-tile small{display:block;color:var(--muted);font-size:12.5px}
+.t-ok{color:var(--ok)}.t-warn{color:var(--warn)}.t-muted{color:var(--muted)}
+.tk-rail{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));padding:12px 8px}
+.tk-rail > div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;position:relative;padding:0 2px}
+.tk-rail > div::before{content:"";position:absolute;top:17px;left:-50%;width:100%;height:3px;background:var(--track);z-index:0}
+.tk-rail > div:first-child::before{display:none}
+.tk-rail > div.done::before,.tk-rail > div.cur::before{background:var(--ok)}
+.tk-rail .ic{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--glass-strong);border:1px solid var(--stroke);color:var(--muted)}
+.tk-rail .ic svg{width:18px;height:18px}
+.tk-rail .done .ic{background:var(--ok);border-color:var(--ok);color:#fff}
+.tk-rail .cur .ic{background:var(--act);border-color:var(--act);color:var(--on-act);box-shadow:0 0 0 4px color-mix(in srgb,var(--act) 22%,transparent)}
+.tk-rail b{font-size:12px;line-height:1.25;font-weight:680}
+.tk-rail small{font-size:11px;color:var(--muted);min-height:14px}
+.tk-rail .cur small{color:var(--act);font-weight:800}
+.tk-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;align-items:start}
+.tk-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.tk-mood-pics{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;margin-top:8px}
+.tk-mood-pics figure{margin:0}
+.tk-mood-pics .mimg{height:130px}
+.tk-mood-n{display:block;margin-top:10px;font-size:15px}
+.tk-dl{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 18px;border-radius:18px;background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid var(--stroke);box-shadow:var(--shadow)}
+.tk-dl > div{flex:1 1 240px;min-width:0}
+.tk-dl p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.tk-dl .btn{background:var(--act);color:var(--on-act);border-color:transparent}
+.tk-empty{grid-template-columns:minmax(0,1fr)}
+.tk-empty p{margin:6px 0 0;color:var(--muted)}
+@media (max-width:1100px){.tk-hero{grid-template-columns:auto minmax(0,1fr)}.tk-now{grid-column:1/-1}}
+@media (max-width:900px){
+  .tk-rail{display:none}
+  .tk-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tk-grid{grid-template-columns:minmax(0,1fr)}
+  .tk-col{order:-1}
+}
+@media (max-width:600px){
+  .tk{padding:10px 12px 24px;gap:12px}
+  .tk-logo{width:56px}
+  .tk-hero{grid-template-columns:auto minmax(0,1fr);padding:14px 12px;gap:12px}
+  .tk-hero h1 span{margin:6px 0 0;display:table}
+  .tk-biglogo{width:110px}
+  .tk-ring{width:64px}
+  .tk-ring > div{width:50px}
+  .tk-ring b{font-size:19px}
+  .tk-ring b small{font-size:10px}
+  .tk-ring span{display:none}
+  .tk-now b{font-size:17px}
+  .tk-tile b{font-size:19px}
+  .tk-mood-pics .mimg{height:110px}
+  .tk-dl .btn{width:100%}
+}
+@media (max-width:380px){.tk-now{flex-wrap:wrap}.tk-now-t{flex-basis:100%}}
+@media (max-width:300px){.tk-tiles{grid-template-columns:minmax(0,1fr)}.tk-id{display:none}.tk-hero{grid-template-columns:minmax(0,1fr)}.tk-biglogo{width:120px}}
+@media (max-width:600px){.trk-two{grid-template-columns:minmax(0,1fr)}.trk-dl .btn{width:100%}}
 @media (max-width:900px) and (max-height:600px){.login-copy h2{font-size:22px;margin:8px 0 2px}.login-copy p{display:none}.lcard h1{font-size:22px}.lcard .sub{display:none}.lcard input,.lcard select{padding:8px 11px}}
 .row select{max-width:100%;min-width:0;text-overflow:ellipsis}
 .table-wrap table{min-width:680px}
@@ -436,7 +558,7 @@ const ICONS = {
 /* ---------- Roles (single login, each role sees its own work) ---------- */
 const ROLES = {
   admin:{label:"Admin", person:"Admin user", work:"All open work", nav:["home","work","requests","projects","boards","new"]},
-  crm:{label:"CRM", person:"Divya R", work:"My work", nav:["home","work","requests","projects","boards","new"]},
+  crm:{label:"CRM", person:"Jeeva", work:"My work", nav:["home","work","requests","projects","boards","new"]},
   marketing:{label:"Marketing / BDM", person:"Ramesh K", work:"Approvals", nav:["home","work","requests","projects","boards"]},
   arch:{label:"Architecture", person:"Ar. Sneha M", work:"Design queue", nav:["home","work","projects","boards"]},
   mep:{label:"MEP", person:"Vignesh P", work:"Design queue", nav:["home","work","projects"]},
@@ -546,7 +668,7 @@ SEED.forEach(([pid, no, stage, appr], si) => {
   }
   const r = newRequest(f, stage, items, {board:stage > 2 ? BOARDS[(si % 3) + (si % 2)].id : null});
   const t0 = r.created, who = (n, l) => `${n} (${l})`;
-  addLog(r, `Logged ${plural(items.length, "item")} for flat ${no}`, who("Divya R","CRM"), t0);
+  addLog(r, `Logged ${plural(items.length, "item")} for flat ${no}`, who("Jeeva","CRM"), t0);
   if (stage > 2) addLog(r, `Mood board "${BOARDS.find(b => b.id === r.board).name}" chosen; revised drawings shared`, who("Ar. Sneha M","Architecture"), t0 + 5);
   if (stage > 3) addLog(r, "Quotation prepared with 30% margin", who("Karthik S","QS & Purchase"), t0 + 9);
   const nAppr = stage > 4 ? 10 : stage === 4 ? appr : 0;
@@ -555,6 +677,8 @@ SEED.forEach(([pid, no, stage, appr], si) => {
   if (stage > 5){ r.payment = {paid:true, ref:"NEFT" + (hash(r.id) * 97), at:t0 + 18}; addLog(r, "Payment confirmed by Accounts", who("Lakshmi N","Accounts"), t0 + 18); }
   if (stage > 6) addLog(r, "Released to site with approved drawings, quotation and scope", who("Project Manager","PM"), t0 + 19);
   if (stage > 8){ r.handover = t0 + 30; addLog(r, "All items verified; flat handed over to the customer", who("Project Manager","PM"), t0 + 30); }
+  const OFF = [0, 0, 1, 5, 9, 15, 18, 19, 26, 30];
+  r.stageAt = {}; for (let n = 1; n <= stage; n++) r.stageAt[n] = t0 + OFF[n];
 });
 
 /* ---------- Derived values ---------- */
@@ -729,9 +853,11 @@ function stagePanel(r){
     acts = canStage(3) ? `<button class="btn primary" data-act="toAppr" ${ready ? "" : "disabled"}>Share quotation for approvals</button>` : "";
   } else if (s === 4){
     const n = apprCount(r);
+    const custApproved = r.approvals[0].status === "approved";
     body = `<p class="hint">Scope, drawings and quotation go to the panel. Work stays on hold until all ten approve. A rejection sends it back to quotation.</p>
+      ${custApproved ? "" : `<div class="confirm ${r.sheet ? "sent" : ""}"><div><b>${r.sheet ? `Requirement sheet v${r.sheet.count} shared ${fmtS(r.sheet.at)}` : "Customer confirmation first"}</b><p>${r.sheet ? "Record the customer's approval once they return the signed sheet, or download a new version if anything changed." : "Download the requirement sheet and give it to the customer to check their mood board, changes and quotation before you record their approval."}</p></div>${sheetBtn(r.sheet ? "btn" : "btn primary")}</div>`}
       <div class="row" style="margin-bottom:10px"><b>${n} of 10 approved</b><span class="bar" style="flex:1;min-width:120px"><i style="--w:${n * 10}%"></i></span></div>
-      <div class="seats">${r.approvals.map((a, i) => `<div class="seat"><div><b>${esc(a.seat)}</b><small>${a.status === "approved" ? `Approved ${fmtS(a.at)}` : a.status === "rejected" ? "Rejected" : a.seat === "Customer" ? "Recorded by CRM" : "Pending"}</small></div>${a.status === "approved" ? `<span class="chip c-ok">Approved</span>` : canSeat(a) ? `<div class="row" style="gap:6px"><button class="btn sm good" data-act="approve" data-i="${i}">Approve</button><button class="btn sm bad" data-act="reject" data-i="${i}">Reject</button></div>` : `<span class="chip c-muted">Pending</span>`}</div>`).join("")}</div>
+      <div class="seats">${r.approvals.map((a, i) => `<div class="seat"><div><b>${esc(a.seat)}</b><small>${a.status === "approved" ? `Approved ${fmtS(a.at)}` : a.status === "rejected" ? "Rejected" : a.seat === "Customer" ? (r.sheet ? `Sheet v${r.sheet.count} shared ${fmtS(r.sheet.at)}` : "Recorded by CRM") : "Pending"}</small></div>${a.status === "approved" ? `<span class="chip c-ok">Approved</span>` : canSeat(a) ? `<div class="row" style="gap:6px"><button class="btn sm good" data-act="approve" data-i="${i}">Approve</button><button class="btn sm bad" data-act="reject" data-i="${i}">Reject</button></div>` : `<span class="chip c-muted">Pending</span>`}</div>`).join("")}</div>
       <div style="margin-top:14px">${quoteHTML(r)}</div>`;
   } else if (s === 5){
     body = `<p class="hint">CRM follows up with the customer; Accounts confirms the payment is received.</p>${quoteHTML(r)}
@@ -760,12 +886,12 @@ function stagePanel(r){
 function viewFlat(pid, no){
   const f = FLATS[pid + "-" + no], p = P(pid);
   if (!f) return viewProjects();
-  const head = `<header class="page-head"><div><a href="#project-${pid}" class="muted" style="text-decoration:none;font-size:13.5px">${ICONS.back.replace("<svg", '<svg style="width:14px;height:14px;vertical-align:-2px"')} ${esc(p.name)}</a><h1>${esc(p.name)}, flat ${no}</h1><p class="sub">${f.bhk}, ${f.sqft.toLocaleString("en-IN")} sq ft, ${Math.floor(no / 100)}${["th","st","nd","rd"][Math.floor(no / 100)] || "th"} floor${f.req ? `. Request ${f.req.id}` : ""}</p></div>${f.req ? `<div class="actions">${stageChip(f.req)}</div>` : ""}</header>`;
+  const head = `<header class="page-head"><div><a href="#project-${pid}" class="muted" style="text-decoration:none;font-size:13.5px">${ICONS.back.replace("<svg", '<svg style="width:14px;height:14px;vertical-align:-2px"')} ${esc(p.name)}</a><h1>${esc(p.name)}, flat ${no}</h1><p class="sub">${f.bhk}, ${f.sqft.toLocaleString("en-IN")} sq ft, ${Math.floor(no / 100)}${["th","st","nd","rd"][Math.floor(no / 100)] || "th"} floor${f.req ? `. Request ${f.req.id}` : ""}</p></div>${f.req ? `<div class="actions">${trackBtn()}${f.req.items.length ? sheetBtn() : ""}${stageChip(f.req)}</div>` : ""}</header>`;
   if (!f.customer){
     const can = ROLE === "crm" || ROLE === "marketing" || ROLE === "admin";
     return head + `<section class="glass panel"><h2>Available</h2><p class="hint">Record the booking to start tracking this customer.</p>${can ? `<div class="grid3" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><label class="f" for="bkName">Customer name</label><input id="bkName"></div><div><label class="f" for="bkPhone">Phone</label><input id="bkPhone" inputmode="tel"></div><div><label class="f" for="bkDate">Booking date</label><input id="bkDate" type="date" value="${new Date(TODAY * DAY).toISOString().slice(0, 10)}"></div></div><div class="actbar"><button class="btn primary" data-act="book">Record booking</button></div>` : `<p class="muted">Only CRM or Marketing can record bookings.</p>`}</section>`;
   }
-  const cust = `<section class="glass panel"><h2>Customer</h2><dl class="kv" style="margin-top:8px"><dt>Name</dt><dd>${esc(f.customer.name)}</dd><dt>Phone</dt><dd>${esc(f.customer.phone.replace(/(\d{2})\d{5}(\d{3})/, "$1xxxxx$2"))}</dd><dt>Booked</dt><dd>${fmt(f.customer.booked)}</dd>${f.req && f.req.board ? `<dt>Mood board</dt><dd>${esc(BOARDS.find(b => b.id === f.req.board).name)}</dd>` : ""}${f.req ? `<dt>Quotation</dt><dd>${quote(f.req).total ? inr(quote(f.req).total) : "Not priced yet"}</dd><dt>Payment</dt><dd>${f.req.payment.paid ? `Received ${fmtS(f.req.payment.at)}` : "Pending"}</dd>` : ""}</dl></section>`;
+  const cust = `<section class="glass panel"><h2>Customer</h2><dl class="kv" style="margin-top:8px"><dt>Name</dt><dd>${esc(f.customer.name)}</dd><dt>Phone</dt><dd>${esc(f.customer.phone.replace(/(\d{2})\d{5}(\d{3})/, "$1xxxxx$2"))}</dd><dt>Booked</dt><dd>${fmt(f.customer.booked)}</dd>${f.req && f.req.board ? `<dt>Mood board</dt><dd>${esc(BOARDS.find(b => b.id === f.req.board).name)}</dd>` : ""}${f.req ? `<dt>Quotation</dt><dd>${quote(f.req).total ? inr(quote(f.req).total) : "Not priced yet"}</dd><dt>Payment</dt><dd>${f.req.payment.paid ? `Received ${fmtS(f.req.payment.at)}` : "Pending"}</dd><dt>Tracking link</dt><dd>${f.req.trackShared ? `Shared ${fmtS(f.req.trackShared)}` : "Not shared yet"}</dd><dt>Requirement sheet</dt><dd>${f.req.sheet ? `v${f.req.sheet.count}, ${fmtS(f.req.sheet.at)}` : "Not shared yet"}</dd>` : ""}</dl></section>`;
   if (!f.req){
     const can = ROLE === "crm" || ROLE === "admin";
     return head + stepperHTML(null) + `<div class="grid2"><section class="glass panel"><h2>No customisation request yet</h2><p class="hint">When the customer asks for changes, record them here. Each request is tracked from review to handover.</p>${can ? `<div class="actbar" style="justify-content:flex-start;border:0;padding:0"><button class="btn primary" data-act="newReq">Log a customer request</button></div>` : ""}</section>${cust}</div>`;
@@ -814,6 +940,9 @@ document.addEventListener("click", e => {
     case "toAppr": r.stage = 4; r.approvals.forEach(x => { x.status = "pending"; }); addLog(r, `Quotation of ${inr(quote(r).total)} shared with the approval panel`); return done("Shared with the ten approvers");
     case "approve": { const ap = r.approvals[+a.dataset.i]; ap.status = "approved"; ap.at = TODAY; addLog(r, `${ap.seat} approved`); if (apprCount(r) === 10){ r.stage = 5; addLog(r, "All ten approvals recorded; payment requested", "Approval panel"); return done("All ten approvals done. Sent to Accounts for payment."); } return done(`${ap.seat} approved (${apprCount(r)} of 10)`); }
     case "reject": { const ap = r.approvals[+a.dataset.i]; r.stage = 3; r.approvals.forEach(x => { x.status = "pending"; delete x.at; }); addLog(r, `${ap.seat} rejected; returned to QS to revise the quotation`); return done("Returned to quotation for changes"); }
+    case "sheet": downloadRequirementSheet(f, a); return;
+    case "track": openTrack(f); return;
+    case "custSheet": { const tr = REQUESTS.find(x => trackToken(x) === a.dataset.t); if (tr) downloadRequirementSheet(FLATS[tr.pid + "-" + tr.no], a, true); return; }
     case "remind": addLog(r, "Payment reminder sent to the customer"); return done("Reminder sent to " + f.customer.name);
     case "paid": { const ref = $("#payRef").value.trim(); if (!ref){ toast("Enter the payment reference."); return; } r.payment = {paid:true, ref, at:TODAY, amount:+$("#payAmt").value}; r.stage = 6; addLog(r, `Payment of ${inr(+$("#payAmt").value)} confirmed (${ref})`); return done("Payment confirmed. Ready for release."); }
     case "nopay": r.payment = {paid:true, ref:"No payment required", at:TODAY, amount:0}; r.stage = 6; addLog(r, "Accounts confirmed no payment is required"); return done("No payment required. Ready for release.");
@@ -848,16 +977,285 @@ document.addEventListener("change", e => {
 });
 document.addEventListener("input", e => { if (e.target.id === "wName") WIZ.name = e.target.value; if (e.target.id === "wType") WIZ.type = e.target.value; });
 
+/* ---------- Customer requirement sheet (PDF for the customer to check before confirming) ---------- */
+let PDF_LIB_P = null;
+function loadPdfLib(){
+  if (window.PDFLib) return Promise.resolve(window.PDFLib);
+  if (!PDF_LIB_P) PDF_LIB_P = new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js";
+    s.onload = () => res(window.PDFLib);
+    s.onerror = () => { PDF_LIB_P = null; rej(new Error("pdf library failed to load")); };
+    document.head.appendChild(s);
+  });
+  return PDF_LIB_P;
+}
+const DOWNLOADS_P = (window.claude && typeof window.claude.use === "function") ? Promise.resolve(window.claude.use("downloads")).catch(() => null) : Promise.resolve(null);
+const pdfT = s => String(s == null ? "" : s).replace(/₹/g, "Rs ").replace(/[^\x20-\x7E\xA0-\xFF\u2013\u2014\u2018\u2019\u201C\u201D\u2022]/g, "");
+const inrPdf = n => "Rs " + Math.round(n).toLocaleString("en-IN");
+async function cssImage(cls, mime = "image/jpeg", maxW = 900, aspect = 0){
+  // Read an embedded background image (logo or mood photo) and re-encode it for the PDF
+  try {
+    const el = document.createElement("div"); el.className = cls; el.style.cssText = "position:absolute;width:1px;height:1px;left:-9999px"; document.body.appendChild(el);
+    const raw = getComputedStyle(el).backgroundImage; el.remove();
+    const m = raw.match(/url\(["']?(.*?)["']?\)$/); if (!m) return null;
+    const img = new Image(); img.src = m[1]; await img.decode();
+    // crop the centre to the requested width/height ratio (like background-size: cover)
+    let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+    if (aspect){ if (sw / sh > aspect){ const nw = sh * aspect; sx = (sw - nw) / 2; sw = nw; } else { const nh = sw / aspect; sy = (sh - nh) / 2; sh = nh; } }
+    const sc = Math.min(1, maxW / sw), cv = document.createElement("canvas");
+    cv.width = Math.round(sw * sc); cv.height = Math.round(sh * sc);
+    const g = cv.getContext("2d"); if (mime === "image/jpeg"){ g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); }
+    g.drawImage(img, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+    return {bytes:Uint8Array.from(atob(cv.toDataURL(mime, .86).split(",")[1]), c => c.charCodeAt(0)), w:cv.width, h:cv.height, png:mime === "image/png"};
+  } catch(e){ return null; }
+}
+async function buildRequirementSheet(f, forCustomer){
+  const L = await loadPdfLib(), r = f.req, p = P(f.pid), q = quote(r), b = BOARDS.find(x => x.id === r.board);
+  const doc = await L.PDFDocument.create();
+  const F = await doc.embedFont(L.StandardFonts.Helvetica), B = await doc.embedFont(L.StandardFonts.HelveticaBold);
+  const C = (r1, g1, b1) => L.rgb(r1 / 255, g1 / 255, b1 / 255);
+  const INK = C(16, 35, 63), MUTED = C(86, 103, 127), LINE = C(222, 228, 236), RED = C(200, 35, 42), NAVY = C(31, 78, 121), SOFT = C(244, 247, 251), OK = C(23, 144, 90), LATE = C(207, 53, 57), AMB = C(184, 119, 0);
+  const W = 595, H = 842, M = 40, CW = W - 2 * M;
+  let page, y; const pages = [];
+  const ver = forCustomer ? Math.max(1, r.sheet ? r.sheet.count : 1) : (r.sheet ? r.sheet.count : 0) + 1;
+  const T = (t, x, yy, size, o = {}) => {
+    const font = o.bold ? B : F; t = pdfT(t);
+    if (o.maxW && font.widthOfTextAtSize(t, size) > o.maxW){ while (t.length > 1 && font.widthOfTextAtSize(t + "...", size) > o.maxW) t = t.slice(0, -1); t += "..."; }
+    const w = font.widthOfTextAtSize(t, size), xx = o.align === "right" ? x - w : o.align === "center" ? x - w / 2 : x;
+    page.drawText(t, {x:xx, y:H - yy - size * .82, size, font, color:o.color || INK}); return w;
+  };
+  const wrap = (t, size, maxW, bold) => { const font = bold ? B : F, out = []; let line = ""; for (const w of pdfT(t).split(/\s+/)){ const test = line ? line + " " + w : w; if (font.widthOfTextAtSize(test, size) > maxW && line){ out.push(line); line = w; } else line = test; } if (line) out.push(line); return out; };
+  const R = (x, yy, w, h, fill, border) => { const o = {x, y:H - yy - h, width:w, height:h}; if (fill) o.color = fill; if (border){ o.borderColor = border; o.borderWidth = .7; } page.drawRectangle(o); };
+  const newPage = () => { page = doc.addPage([W, H]); pages.push(page); R(0, 0, W, 5, RED); y = 34; if (pages.length > 1){ T(`${p.name}, flat ${f.no}  |  Requirement sheet ${r.id}`, M, 18, 8, {color:MUTED}); y = 40; } };
+  const ensure = h => { if (y + h > H - 56){ newPage(); return true; } return false; };
+  const section = (title, sub) => { ensure(60); T(title, M, y, 12.5, {bold:true, color:NAVY}); y += 17; if (sub){ wrap(sub, 8.8, CW).forEach(l => { T(l, M, y, 8.8, {color:MUTED}); y += 12; }); } y += 4; };
+  newPage();
+  // Header
+  const logo = await cssImage("logo", "image/png", 560);
+  if (logo){ const im = await doc.embedPng(logo.bytes), lh = 46, lw = lh * logo.w / logo.h; page.drawImage(im, {x:M, y:H - y - lh, width:lw, height:lh}); }
+  T("Planning cum CRM", W - M, y + 2, 9, {align:"right", bold:true, color:RED});
+  T(`Generated ${fmt(TODAY)}`, W - M, y + 15, 8.5, {align:"right", color:MUTED});
+  T(`Version ${ver}`, W - M, y + 27, 8.5, {align:"right", color:MUTED});
+  y += 62;
+  T("Customer requirement sheet", M, y, 19, {bold:true}); y += 24;
+  wrap("Please check every detail below. Sign and return this sheet only if your requirements are recorded correctly. Anything to change? Tell your CRM contact before signing; work starts only after all approvals and any required payment.", 9.5, CW).forEach(l => { T(l, M, y, 9.5, {color:MUTED}); y += 13; });
+  y += 8;
+  // Customer and flat
+  const kv = [["Customer", f.customer.name], ["Phone", f.customer.phone], ["Project", p.name], ["Flat", `${f.no}, ${f.bhk}, ${f.sqft.toLocaleString("en-IN")} sq ft`], ["Booked on", fmt(f.customer.booked)], ["Request", `${r.id}, opened ${fmt(r.created)}`]];
+  R(M, y, CW, 3 * 34 + 10, SOFT, LINE);
+  kv.forEach(([k, v], i) => { const cx = M + 14 + (i % 2) * (CW / 2), cy = y + 10 + Math.floor(i / 2) * 34; T(k, cx, cy, 8, {color:MUTED}); T(v, cx, cy + 12, 10.5, {bold:true, maxW:CW / 2 - 24}); });
+  y += 3 * 34 + 24;
+  // Mood board
+  section("1. Interior mood board", b ? "Standard scheme for the apartment, no extra cost. Paint is excluded; samples to be approved on site." : null);
+  if (b){
+    const ph = 150, gw = (CW - 16) / 3;
+    ensure(ph + 30);
+    for (let i = 0; i < 3; i++){
+      const [k, lab] = ROOMS[i], im = await cssImage(`mimg m-${b.id}-${k}`, "image/jpeg", 700, gw / ph);
+      const x = M + i * (gw + 8);
+      if (im){ const j = await doc.embedJpg(im.bytes); page.drawImage(j, {x, y:H - y - ph, width:gw, height:ph}); }
+      else R(x, y, gw, ph, SOFT, LINE);
+      T(lab, x, y + ph + 4, 8, {color:MUTED});
+    }
+    y += ph + 20;
+    ensure(30); T(b.name, M, y, 13, {bold:true}); y += 18;
+    // swatches
+    b.sw.forEach((c, i) => { const n = parseInt(c.slice(1), 16); R(M + i * 22, y, 18, 10, C((n >> 16) & 255, (n >> 8) & 255, n & 255), LINE); }); y += 18;
+    b.spec.forEach(([k, v], i) => { ensure(16); if (i % 2 === 0) R(M, y - 2, CW, 15, SOFT); T(k, M + 8, y + 1, 9, {color:MUTED}); T(v, M + 120, y + 1, 9.5, {bold:true, maxW:CW - 130}); y += 15; });
+    y += 14;
+  } else { T("Not chosen yet. Your CRM contact will share the four mood boards with you.", M, y, 9.5, {color:AMB}); y += 22; }
+  // Requested work
+  section("2. Requested changes", "Each item you asked for, with the outcome of the design and engineering review.");
+  const cols = [[M, 22, "#"], [M + 22, 84, "Type"], [M + 106, 255, "What you asked for"], [M + 361, 82, "Feasibility"], [M + 443, 72, "Drawing"]];
+  const head = () => { R(M, y, CW, 18, NAVY); cols.forEach(([x, w, h]) => T(h, x + 5, y + 5, 8.5, {bold:true, color:C(255, 255, 255)})); y += 18; };
+  ensure(40); head();
+  if (!r.items.length){ T("No items recorded yet.", M + 6, y + 6, 9, {color:MUTED}); y += 22; }
+  r.items.forEach((it, i) => {
+    const lines = wrap(it.desc, 9, 245), rh = Math.max(18, lines.length * 11.5 + 7);
+    if (ensure(rh)) head();
+    if (i % 2) R(M, y, CW, rh, SOFT);
+    const feas = it.feasible === true ? ["Feasible", OK] : it.feasible === false ? ["Not feasible", LATE] : ["Under review", AMB];
+    T(String(i + 1), M + 5, y + 5, 9); T(it.type, M + 27, y + 5, 9, {maxW:78});
+    lines.forEach((l, k) => T(l, M + 111, y + 5 + k * 11.5, 9, {color:it.feasible === false ? MUTED : INK}));
+    T(feas[0], M + 366, y + 5, 9, {bold:true, color:feas[1]});
+    T(it.feasible === false ? "-" : it.drawing ? "Revised" : "Pending", M + 448, y + 5, 9, {color:it.drawing ? OK : MUTED});
+    page.drawLine({start:{x:M, y:H - y - rh}, end:{x:M + CW, y:H - y - rh}, thickness:.5, color:LINE});
+    y += rh;
+  });
+  const dropped = r.items.filter(i => i.feasible === false);
+  y += 6; if (dropped.length){ ensure(16); T(`${dropped.length} item${dropped.length > 1 ? "s are" : " is"} not feasible and will not be carried out.`, M, y, 8.8, {color:LATE}); y += 14; }
+  y += 10;
+  // Quotation
+  section("3. Quotation", q.base ? "Prices exclude GST." : null);
+  if (q.base){
+    const rows = [["Cost of the requested work", inrPdf(q.base)], ["Margin (30%)", inrPdf(q.profit)], [`Mood board${b ? ": " + b.name : ""}`, b ? "Standard, no extra cost" : "Not chosen"]];
+    rows.forEach(([k, v]) => { ensure(16); T(k, M + 8, y, 9.5, {color:MUTED}); T(v, M + CW - 8, y, 9.5, {align:"right", bold:true}); y += 16; });
+    ensure(28); R(M, y, CW, 24, SOFT, LINE); T("Total payable for these changes", M + 8, y + 7, 11, {bold:true}); T(inrPdf(q.total), M + CW - 8, y + 7, 12, {bold:true, align:"right"}); y += 36;
+  } else { ensure(20); T("To follow. The quotation is prepared after the design review is complete.", M, y, 9.5, {color:AMB}); y += 24; }
+  // Declaration and signatures
+  ensure(170);
+  section("4. Customer confirmation");
+  const decl = ["I have checked the mood board, the list of changes and the quotation above.", "They correctly record what I asked for. Items marked not feasible will not be carried out.", "I understand work begins only after all approvals and any required payment are confirmed."];
+  decl.forEach(l => { R(M, y + 1, 9, 9, null, INK); T(l, M + 16, y + 1, 9.3); y += 16; });
+  y += 8;
+  ensure(26); T("Corrections, if any:", M, y, 9, {color:MUTED}); y += 16;
+  for (let i = 0; i < 2; i++){ page.drawLine({start:{x:M, y:H - y - 10}, end:{x:M + CW, y:H - y - 10}, thickness:.6, color:LINE}); y += 20; }
+  y += 18; ensure(60);
+  const sig = (x, who) => { page.drawLine({start:{x, y:H - y - 24}, end:{x:x + 220, y:H - y - 24}, thickness:.8, color:INK}); T(who, x, y + 30, 9, {bold:true}); T("Signature and date", x, y + 42, 8, {color:MUTED}); };
+  sig(M, f.customer.name + " (Customer)"); sig(M + CW - 220, "CRM, Morais Group");
+  y += 60;
+  pages.forEach((pg, i) => { page = pg;
+    T(`Morais Developers Pvt Ltd, Morais City, Trichy  |  ${r.id}  |  Version ${ver}, ${fmt(TODAY)}`, M, H - 26, 7.5, {color:MUTED});
+    T(`Page ${i + 1} of ${pages.length}`, W - M, H - 26, 7.5, {align:"right", color:MUTED}); });
+  return {bytes:await doc.save(), ver};
+}
+async function downloadRequirementSheet(f, btn, forCustomer){
+  const r = f.req, old = btn ? btn.innerHTML : "";
+  if (btn){ btn.disabled = true; btn.innerHTML = "Preparing PDF…"; }
+  try {
+    const {bytes, ver} = await buildRequirementSheet(f, forCustomer);
+    const filename = `Morais-${P(f.pid).name.replace(/^Morais /, "")}-${f.no}-${r.id}-requirement-sheet-v${ver}.pdf`;
+    const blob = new Blob([bytes], {type:"application/pdf"});
+    const dl = await DOWNLOADS_P;
+    if (dl) await dl.save({filename, data:blob});
+    else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+    if (forCustomer) addLog(r, `Customer downloaded requirement sheet v${ver} from the tracking page`, "Customer (tracking link)");
+    else { r.sheet = {count:ver, at:TODAY, by:ROLES[ROLE].person}; addLog(r, `Requirement sheet v${ver} downloaded for the customer to confirm`); }
+    render(); toast(`Saved ${filename}`);
+  } catch(e){
+    if (btn){ btn.disabled = false; btn.innerHTML = old; }
+    toast(e && e.code === "declined" ? "Download cancelled." : "Couldn’t create the PDF. Check the internet connection and try again.");
+  }
+}
+const sheetBtn = (cls = "btn") => `<button class="${cls}" type="button" data-act="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Requirement sheet (PDF)</button>`;
+
+/* ---------- Customer tracking link (public page, no sign-in) ---------- */
+const PUBLIC_URL = "https://claude.ai/artifact/THdRvBfxP2t9efheiC3TjV";
+const trackToken = r => "track-" + r.id.replace("CR-", "cr") + "-" + (hash(r.id + "morais-track") * 7919 % 46655 + 1296).toString(36);
+const trackUrl = r => PUBLIC_URL + "#" + trackToken(r);
+const CUST_STEPS = [["Request received","We have recorded the changes you asked for."],["Design & mood board","Choosing your mood board; our architects and MEP engineers check each change and update the drawings."],["Quotation","Our quantity surveyor prices the changes."],["Approvals","Your confirmation, then sign-off by the Morais team."],["Payment","Payment for the changes, if any is due."],["Ready for work","The approved scope, drawings and quotation go to the site team."],["Work in progress","The site team carries out your changes."],["Quality check","Each change is checked against the approved drawings."],["Handed over","Your changes are complete and verified."]];
+function custNext(r){
+  const q = quote(r), n = apprCount(r), custOk = r.approvals[0].status === "approved";
+  switch (r.stage){
+    case 1: return "Our CRM team is recording your requested changes.";
+    case 2: return r.board ? "Our architects and MEP engineers are checking each change and updating the drawings." : "Please choose one of the four mood boards with your CRM contact.";
+    case 3: return "Our quantity surveyor is pricing your changes. You'll see the quotation here once it's ready.";
+    case 4: return custOk ? `Your confirmation is recorded. ${n} of 10 sign-offs received from the Morais team.` : "Please check your requirement sheet (download below), then sign and return it to confirm.";
+    case 5: return q.total > 0 ? `Payment of ${inr(q.total)} is due. Your CRM contact will share the payment details.` : "We're confirming that no payment is needed for these changes.";
+    case 6: return "Everything is approved. Your changes are being scheduled on site.";
+    case 7: { const t = r.items.filter(i => i.feasible !== false), d = t.filter(i => i.exec === 2).length; return `${d} of ${t.length} change${t.length === 1 ? "" : "s"} done on site.`; }
+    case 8: return "Our team is checking each change against the approved drawings before handover.";
+    default: return `Your changes were completed and handed over on ${fmt(r.handover)}.`;
+  }
+}
+function custItem(r, it){
+  if (it.feasible === false) return ["Not possible, will not be done", "c-late"];
+  if (r.stage >= 9 || it.verify === "pass") return ["Done and checked", "c-ok"];
+  if (r.stage >= 7) return it.exec === 2 ? ["Done on site", "c-ok"] : it.exec === 1 ? ["In progress", "c-warn"] : ["Scheduled", "c-muted"];
+  if (r.stage >= 3 || it.drawing) return ["Design ready", "c-info"];
+  return it.feasible ? ["Being designed", "c-info"] : ["Being reviewed", "c-muted"];
+}
+const STEP_ICONS = [
+  '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h4"/>',
+  '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1.1.2-2.2 1.4-2.2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>',
+  '<path d="M7 4h10M7 8h10M10 4c3 0 5 1.6 5 4s-2 4-5 4H7l7 8"/>',
+  '<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+  '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>',
+  '<path d="M5 21V4h11l-2 4 2 4H5"/>',
+  '<path d="M4 15a8 8 0 0 1 16 0"/><path d="M2 15h20v3H2zM12 7V5"/>',
+  '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M8.5 11l2 2 3.5-3.5"/>',
+  '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>'
+];
+const stepIco = i => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${STEP_ICONS[i]}</svg>`;
+function viewTrack(tok){
+  const r = REQUESTS.find(x => trackToken(x) === "track-" + tok);
+  const top = `<div class="tk-top tk-head"><div class="tk-logo" role="img" aria-label="Morais Group"></div>${r ? `<span class="tk-id">Request ${r.id}</span>` : ""}</div>`;
+  const staffBar = SIGNED_IN && r ? `<div class="trk-staff"><span>Customer view preview. This is what the customer sees.</span><a class="btn sm" href="#flat-${r.pid}-${r.no}">Back to the flat</a></div>` : "";
+  if (!r) return `<div class="tk"><section class="tk-hero tk-empty">${top}<h1>This tracking link isn't active</h1><p>Please check the link in your message, or contact your Morais CRM team for a new one.</p></section></div>`;
+  const f = FLATS[r.pid + "-" + r.no], p = P(r.pid), q = quote(r), b = BOARDS.find(x => x.id === r.board), s = Math.min(r.stage, 9);
+  const pct = s === 9 ? 100 : Math.round((s - 1) / 8 * 100), live = r.items.filter(i => i.feasible !== false);
+  const pay = r.payment.paid ? (r.payment.amount === 0 ? ["No payment needed", "ok"] : [`Paid ${fmtS(r.payment.at)}`, "ok"]) : r.stage === 5 ? ["Payment due", "warn"] : ["Not due yet", "muted"];
+  const doneAt = n => n === 9 ? (r.handover || TODAY) : r.stageAt && r.stageAt[n + 1];
+  return `<div class="tk">${staffBar}
+  <section class="tk-hero">
+    <div class="tk-hero-main">
+      <p class="tk-hi">Live as of ${fmt(TODAY)}</p>
+      <h1>Hello, ${esc(f.customer.name.split(" ")[0])}</h1><p class="sub" style="margin:0 0 10px;font-size:15px"><b style="color:var(--text)">${esc(p.name)}</b>, flat ${r.no}</p>
+      <div class="tk-meta"><span>Request ${r.id}</span><span>${f.bhk}</span><span>${f.sqft.toLocaleString("en-IN")} sq ft</span><span>Updated ${fmt(r.updated)}</span></div>
+    </div>
+    <div class="tk-biglogo" role="img" aria-label="Morais Group"></div>
+    <div class="tk-now"><div class="tk-now-t"><span class="tk-now-l">${s === 9 ? "Completed" : "Now"}</span><b>${CUST_STEPS[s - 1][0]}</b><p>${esc(custNext(r))}</p></div><div class="tk-ring" style="--p:${pct}"><div><b>${s}<small>/9</small></b><span>${pct}%</span></div></div></div>
+  </section>
+  <section class="tk-tiles">
+    <div class="tk-tile"><span>Changes requested</span><b>${r.items.length}</b><small>${live.length} going ahead</small></div>
+    <div class="tk-tile"><span>Quotation</span><b>${q.base ? inr(q.total) : "Pending"}</b><small>${q.base ? "Excluding GST" : "Shared once priced"}</small></div>
+    <div class="tk-tile"><span>Payment</span><b class="t-${pay[1]}">${pay[0]}</b><small>${r.stage === 5 ? "Your CRM shares the details" : "&nbsp;"}</small></div>
+    <div class="tk-tile"><span>Mood board</span><b>${b ? esc(b.name) : "Not chosen"}</b><small>${b ? "Standard, no extra cost" : "Choose with your CRM"}</small></div>
+  </section>
+  <section class="glass tk-rail" aria-label="Progress">${CUST_STEPS.map(([t], i) => { const n = i + 1, done = n < s || s === 9, cur = n === s && s < 9; return `<div class="${done ? "done" : cur ? "cur" : ""}"><span class="ic">${done ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>' : stepIco(i)}</span><b>${t}</b><small>${done ? (doneAt(n) ? fmtS(doneAt(n)) : "Done") : cur ? "Now" : ""}</small></div>`; }).join("")}</section>
+  <div class="tk-grid">
+    <section class="glass panel tk-time"><h2>Progress</h2>
+      <ol class="trk-steps">${CUST_STEPS.map(([t, d], i) => { const n = i + 1, done = n < s || s === 9, cur = n === s && s < 9, at = doneAt(n);
+        return `<li class="${done ? "done" : cur ? "cur" : ""}"><span class="dot">${done ? "✓" : n}</span><div><b>${t}</b><small>${done ? (at ? `Completed ${fmt(at)}` : "Completed") : cur ? "In progress now" : esc(d)}</small></div></li>`; }).join("")}</ol>
+    </section>
+    <div class="tk-col">
+      <section class="glass panel"><h2>Your changes</h2>
+        ${r.items.length ? r.items.map(it => { const [lab, cls] = custItem(r, it); return `<div class="trk-item"><div><small class="muted">${esc(it.type)}</small><p>${esc(it.desc)}</p></div><span class="chip ${cls}">${lab}</span></div>`; }).join("") : `<p class="muted">Your changes will appear here once they're recorded.</p>`}
+      </section>
+      <section class="glass panel tk-mood"><h2>Mood board</h2>${b ? `<div class="tk-mood-pics">${ROOMS.map(([k, l]) => `<figure><div class="mimg m-${b.id}-${k}" role="img" aria-label="${esc(b.name)} ${l.toLowerCase()}"></div><figcaption>${l}</figcaption></figure>`).join("")}</div><b class="tk-mood-n">${esc(b.name)}</b><small class="muted">${esc(b.spec[0][1])} floor, ${esc(b.spec[2][1].toLowerCase())} door. Paint excluded.</small>` : `<p class="muted">Not chosen yet. Your CRM contact will share the four mood boards with you.</p>`}</section>
+      ${r.items.length ? `<section class="tk-dl"><div><h2>Your requirement sheet</h2><p>Mood board, changes and quotation in one PDF to check and keep.</p></div><button class="btn" type="button" data-act="custSheet" data-t="${trackToken(r)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download PDF</button></section>` : ""}
+    </div>
+  </div>
+  <p class="trk-foot">This page updates as our team works on your request.<br>Morais Developers Pvt Ltd, Morais City, Trichy</p>
+  </div>`;
+}
+function openTrack(f){
+
+  const r = f.req, url = trackUrl(r);
+  const msg = `Hello ${f.customer.name}, track the status of your customisation request for ${P(r.pid).name} flat ${r.no} (${r.id}) here: ${url}  – Morais Group`;
+  document.querySelectorAll(".mdlg").forEach(x => x.remove());
+  const o = document.createElement("div"); o.className = "mdlg"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Customer tracking link");
+  o.innerHTML = `<div class="glass mdlg-card" style="width:min(560px,100%)"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><span class="muted" style="font-size:12.5px">${esc(P(r.pid).name)}, flat ${r.no}</span><h2 style="font-size:20px">Customer tracking link</h2></div><button class="btn sm" type="button" data-close aria-label="Close">×</button></div>
+    <p class="hint" style="margin:6px 0 12px">Send this link to ${esc(f.customer.name)}. They can see which step their request is at, without signing in or calling the team.</p>
+    <label class="f" for="trkUrl" style="margin-top:0">Tracking link</label><input id="trkUrl" readonly value="${esc(url)}">
+    <div class="row" style="margin-top:12px"><button class="btn primary" type="button" data-trk="copy">Copy link</button><a class="btn" href="https://wa.me/91${esc(f.customer.phone)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-trk="wa">Send on WhatsApp</a><a class="btn" href="#${trackToken(r)}" data-trk="preview">Preview</a></div>
+    <p class="muted" style="font-size:12px;margin:12px 0 0">WhatsApp opens with the message ready for ${esc(f.customer.phone)}.</p></div>`;
+  document.body.appendChild(o);
+  const close = () => o.remove();
+  const sent = how => { if (!r.trackShared){ r.trackShared = TODAY; } addLog(r, `Tracking link ${how} for the customer`); render(); };
+  o.addEventListener("click", async e => {
+    if (e.target === o || e.target.closest("[data-close]")) return close();
+    const t = e.target.closest("[data-trk]"); if (!t) return;
+    if (t.dataset.trk === "copy"){
+      const inp = o.querySelector("#trkUrl");
+      try { await navigator.clipboard.writeText(url); toast("Tracking link copied"); }
+      catch(err){ inp.focus(); inp.select(); toast("Link selected. Press Ctrl+C (or long-press) to copy."); }
+      sent("copied");
+    }
+    if (t.dataset.trk === "wa") sent("sent on WhatsApp");
+    if (t.dataset.trk === "preview") close();
+  });
+  o.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  setTimeout(() => o.querySelector("[data-trk=copy]").focus(), 30);
+}
+const trackBtn = () => `<button class="btn" type="button" data-act="track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Tracking link</button>`;
+
 /* ---------- Router ---------- */
+
+
 let SIGNED_IN = false;
 function render(){
   const h = (location.hash || "").replace(/^#/, "") || "login";
   const [key, a1, a2] = h.split("-");
-  if (!SIGNED_IN && key !== "login"){ location.hash = "login"; return; }
+  if (!SIGNED_IN && key !== "login" && key !== "track"){ location.hash = "login"; return; }
   document.body.classList.toggle("auth", key === "login");
+  document.body.classList.toggle("public", key === "track");
+  REQUESTS.forEach(r => { r.stageAt = r.stageAt || {}; if (!r.stageAt[r.stage]) r.stageAt[r.stage] = TODAY; });
   const v = $("#view"), y = window.scrollY, same = render.last === h;
   let html;
   if (key === "login") html = viewLogin();
+  else if (key === "track") html = viewTrack(h.slice(6));
   else if (key === "home") html = viewHome();
   else if (key === "work") html = viewRequests(true);
   else if (key === "requests") html = viewRequests(false);
@@ -868,7 +1266,7 @@ function render(){
   else if (key === "new") html = viewNew();
   else html = viewHome();
   v.innerHTML = html;
-  if (key !== "login") renderShell(key === "flat" || key === "project" ? "projects" : key);
+  if (key !== "login" && key !== "track") renderShell(key === "flat" || key === "project" ? "projects" : key);
   if (same) { [...v.children].forEach(c => c.style.animation = "none"); window.scrollTo(0, y); } else window.scrollTo(0, 0);
   render.last = h;
   if (key === "login"){
