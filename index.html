@@ -109,6 +109,96 @@ label.f{display:block;font-weight:620;font-size:13.5px;margin:12px 0 6px}
 .nav a[aria-current="page"]{background:var(--glass-strong);color:var(--text);box-shadow:inset 3px 0 0 var(--act)}
 .nav svg{width:19px;height:19px;flex:none}
 .nav .cnt{margin-left:auto;font-size:11.5px;font-weight:750;background:var(--act);color:var(--on-act);border-radius:99px;padding:1px 7px}
+/* top bar on desktop and tablet: page name, notifications, account */
+.deskbar{grid-column:2;position:sticky;top:16px;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px 8px 16px;border-radius:16px}
+.side{grid-row:1 / span 3}
+.db-title{display:flex;align-items:baseline;gap:12px;min-width:0;flex-wrap:wrap}
+.db-title b{font-size:16px;font-stretch:88%}
+.db-title .live{margin:0;font-size:12.5px}
+.db-right{display:flex;align-items:center;gap:8px;flex:none}
+.db-bell{position:relative;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;border:1px solid var(--stroke);background:var(--glass-strong);font:inherit;font-size:14px;font-weight:650;color:var(--text);cursor:pointer}
+.db-bell svg{width:19px;height:19px}
+.db-bell.has svg{color:#C8232A;animation:ring 1.6s ease-in-out 2}
+@keyframes ring{0%,40%,100%{transform:none}10%,30%{transform:rotate(14deg)}20%{transform:rotate(-14deg)}}
+.db-bell .cnt{font-size:11px;background:#C8232A;color:#fff;border-radius:99px;padding:1px 7px;font-weight:800}
+.db-ava{border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
+.db-ava .ava{width:38px;height:38px}
+body.auth .deskbar,body.public .deskbar{display:none!important}
+#nbanner{position:fixed;top:12px;left:50%;transform:translate(-50%,-140%);z-index:130;width:min(560px,calc(100% - 20px));display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:16px;background:var(--glass-strong);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--stroke);border-left:4px solid #C8232A;box-shadow:0 16px 40px rgba(10,20,40,.3);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#nbanner.show{transform:translate(-50%,0)}
+.nb-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(200,35,42,.12);color:#C8232A;flex:none}
+.nb-ic svg{width:19px;height:19px}
+.nb-t{display:flex;flex-direction:column;min-width:0;flex:1}
+.nb-t b{font-size:14px}.nb-t span{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.nb-x{border:0;background:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 4px}
+@media (max-width:900px){.db-title .live{display:none}}
+@media (max-width:600px){.deskbar{display:none!important}.side{grid-row:auto}}
+.bell-btn.has svg{color:#C8232A}
+/* sidebar header, account button, notifications */
+.side-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.btn.ico{padding:7px;border-radius:10px}
+.btn.ico svg{width:17px;height:17px;transition:transform .2s}
+button.who{width:100%;border:1px solid transparent;font:inherit;color:inherit;text-align:left;cursor:pointer}
+button.who:hover{border-color:var(--stroke)}
+.who .caret{margin-left:auto;display:grid;color:var(--muted)}
+.who .caret svg{width:16px;height:16px}
+.bell-row{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;margin:0 0 8px;border-radius:12px;border:1px solid var(--stroke);background:transparent;font:inherit;font-size:14px;font-weight:620;color:var(--text);cursor:pointer;position:relative}
+.bell-row:hover{background:var(--glass-strong)}
+.bell-row svg{width:19px;height:19px}
+.bell-row .cnt,.bell-btn .cnt{margin-left:auto;font-size:11px;background:#C8232A;color:#fff;border-radius:99px;padding:1px 7px;font-weight:800}
+.bell-btn{position:relative}
+.bell-btn .cnt{position:absolute;top:-6px;right:-6px;margin:0;padding:0 5px;font-size:10px;line-height:16px;min-width:16px;text-align:center}
+.pop{position:fixed;z-index:120;border-radius:16px;padding:8px;box-shadow:0 18px 44px rgba(10,20,40,.28);max-height:min(520px,calc(100vh - 16px));display:flex;flex-direction:column;background:var(--glass-strong);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);animation:popIn .14s ease-out}
+@keyframes popIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.pop-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 8px;border-bottom:1px solid var(--stroke)}
+.pop-h b{font-size:15px}
+.lnk{border:0;background:none;color:var(--act);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:2px}
+.notes{overflow:auto;display:flex;flex-direction:column;gap:2px;padding-top:6px}
+.note{display:flex;gap:10px;text-align:left;width:100%;border:0;background:transparent;font:inherit;color:var(--text);padding:9px 8px;border-radius:10px;cursor:pointer}
+.note:hover{background:var(--track)}
+.note .dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none;background:transparent}
+.note.new .dot{background:#C8232A}
+.note.new b{color:var(--text)}
+.note .nb{display:flex;flex-direction:column;gap:2px;min-width:0}
+.note b{font-size:13.5px}
+.note .nb > span{font-size:13px;color:var(--text);opacity:.88}
+.note small{font-size:11.5px;color:var(--muted)}
+.note:not(.new) b{font-weight:650;color:var(--muted)}
+.prof{display:flex;align-items:center;gap:10px;padding:8px 8px 10px;border-bottom:1px solid var(--stroke)}
+.prof b{display:block;font-size:14px}.prof small{color:var(--muted);font-size:12px}
+.menu{display:flex;flex-direction:column;padding-top:6px}
+.menu button{display:flex;align-items:center;gap:10px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--text);padding:9px 10px;border-radius:10px;cursor:pointer;text-align:left}
+.menu button:hover{background:var(--track)}
+.menu button svg{width:18px;height:18px}
+.menu .out{color:#C8232A}
+.seat.turn{outline:2px solid color-mix(in srgb,var(--act) 55%,transparent);outline-offset:-2px}
+/* login */
+.pw{position:relative}
+.pw input{padding-right:44px}
+.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:rgba(255,255,255,.8);padding:6px;cursor:pointer;display:grid}
+.pw-eye svg{width:18px;height:18px}
+.lerr{margin:12px 0 0;padding:8px 10px;border-radius:10px;background:rgba(200,35,42,.25);border:1px solid rgba(255,120,120,.5);color:#fff;font-size:13.5px;font-weight:600}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+/* collapsed sidebar on desktop */
+@media (min-width:901px){
+  body.collapsed .app{grid-template-columns:84px minmax(0,1fr)}
+  body.collapsed .side{padding:12px 8px}
+  body.collapsed .side-head{flex-direction:column}
+  body.collapsed .side .logo{width:62px;margin:0 auto}
+  body.collapsed .collapse-btn svg{transform:rotate(180deg)}
+  body.collapsed .side .prod{display:none}
+  body.collapsed .side .who{justify-content:center;padding:8px 0;margin:10px 0}
+  body.collapsed .side .who > div,body.collapsed .side .who .caret{display:none}
+  body.collapsed .bell-row{justify-content:center;padding:9px 0}
+  body.collapsed .bell-row span:not(.cnt){display:none}
+  body.collapsed .bell-row .cnt{position:absolute;top:2px;right:8px;margin:0;font-size:10px;padding:0 5px}
+  body.collapsed .nav a{flex-direction:column;gap:3px;padding:9px 2px;font-size:10.5px;line-height:1.2;text-align:center;position:relative}
+  body.collapsed .nav a[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--act)}
+  body.collapsed .nav .cnt{position:absolute;top:4px;right:8px;margin:0;font-size:10px;padding:0 5px}
+  body.collapsed .side-foot .btn{justify-content:center;padding:9px 0}
+  body.collapsed .side-foot .btn span{display:none}
+}
 .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:12px}
 .side-foot .btn{justify-content:flex-start}
 main{min-width:0;display:flex;flex-direction:column;gap:18px;padding-bottom:12px}
@@ -444,7 +534,10 @@ body.public main{padding:0}
   .side .logo{width:66px;margin:0 auto}
   .side .prod{display:none}
   .side .who{justify-content:center;padding:8px 0;margin:10px 0}
-  .side .who > div{display:none}
+  .side .who > div,.side .who .caret,.collapse-btn{display:none}
+  .bell-row{justify-content:center;padding:9px 0}
+  .bell-row span:not(.cnt){display:none}
+  .bell-row .cnt{position:absolute;top:2px;right:8px;margin:0;font-size:10px;padding:0 5px}
   .nav a{flex-direction:column;gap:3px;padding:9px 2px;font-size:10.5px;line-height:1.2;text-align:center;position:relative}
   .nav a[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--act)}
   .nav .cnt{position:absolute;top:4px;right:10px;margin:0;font-size:10px;padding:0 5px}
@@ -521,10 +614,12 @@ body.public main{padding:0}
 <div class="app">
   <aside class="side glass" id="side" aria-label="Main"></aside>
   <header class="topbar glass" id="topbar"></header>
+  <div class="deskbar glass" id="deskbar"></div>
   <main id="view" tabindex="-1"></main>
 </div>
 <nav class="bottomnav glass" id="bottomNav" aria-label="Main"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="nbanner" role="alert" hidden></div>
 
 <script>
 /* ---------- Helpers ---------- */
@@ -544,6 +639,10 @@ function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("sh
 /* ---------- Icons ---------- */
 const I = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const ICONS = {
+  bell:I('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/>'),
+  chev:I('<path d="M15 6l-6 6 6 6"/>'),
+  down:I('<path d="M6 9l6 6 6-6"/>'),
+  eye:I('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
   home:I('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'),
   work:I('<path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/>'),
   requests:I('<path d="M4 6h16M4 12h16M4 18h10"/>'),
@@ -557,17 +656,22 @@ const ICONS = {
 
 /* ---------- Roles (single login, each role sees its own work) ---------- */
 const ROLES = {
-  admin:{label:"Admin", person:"Admin user", work:"All open work", nav:["home","work","requests","projects","boards","new"]},
+  admin:{label:"Admin", person:"Admin user", formal:true, work:"All open work", nav:["home","work","requests","projects","boards","new"]},
   crm:{label:"CRM", person:"Jeeva", work:"My work", nav:["home","work","requests","projects","boards","new"]},
   marketing:{label:"Marketing / BDM", person:"Ramesh K", work:"Approvals", nav:["home","work","requests","projects","boards"]},
   arch:{label:"Architecture", person:"Ar. Sneha M", work:"Design queue", nav:["home","work","projects","boards"]},
   mep:{label:"MEP", person:"Vignesh P", work:"Design queue", nav:["home","work","projects"]},
   qs:{label:"QS & Purchase", person:"Karthik S", work:"Quotations", nav:["home","work","projects"]},
-  approver:{label:"Senior management", person:"Senior approver", work:"Approvals", nav:["home","work","projects"]},
+  mdir:{label:"Marketing Director", person:"Marketing Director", work:"Approvals", nav:["home","work","projects"], formal:true},
+  coo:{label:"COO", person:"COO", work:"Approvals", nav:["home","work","projects"], formal:true},
+  jmd:{label:"JMD", person:"JMD", work:"Approvals", nav:["home","work","projects"], formal:true},
+  md:{label:"MD", person:"MD", work:"Approvals", nav:["home","work","projects"], formal:true},
   accounts:{label:"Accounts", person:"Lakshmi N", work:"Payments", nav:["home","work"]},
-  pm:{label:"Project Manager", person:"Project Manager", work:"Execution", nav:["home","work","projects","new"]}
+  pm:{label:"Project Manager", person:"Project Manager", formal:true, work:"Execution", nav:["home","work","projects","new"]}
 };
-let ROLE = "crm";
+/* Sign-in accounts. Only a matching username and password opens the app; passwords are stored as SHA-256 hashes. */
+const USERS = {admin:{user:"admin@morais.com", pw:"7fe1e47255c1648041cce82063d57c8116d9c6dc833d8c0f72b5558897055830"},crm:{user:"jeeva@morais.com", pw:"feb42977d54be814878d551e7bcdd881abfbb66d3ea6b36d2a28ca3922c493cf"},marketing:{user:"ramesh@morais.com", pw:"144acbaa386526977704911216bf867a4f8cbc07ed4e89541f92cbb1c73e2174"},arch:{user:"sneha@morais.com", pw:"4436ee6793c472fea41917551730293ae00cbd7864090a4018454790427965b3"},mep:{user:"vignesh@morais.com", pw:"d75bd2f71b7c1a858f8602d20ab379b435b444121af9ad6024ac7415479afe0e"},qs:{user:"karthik@morais.com", pw:"4fe401430920a6bf66248da4065df9fe3f55a966a22c4fd087ad410983799d26"},accounts:{user:"lakshmi@morais.com", pw:"5947481fec339ef1a342374c7dcb89f3f768353d89c267ae7f2bdce6294647e2"},pm:{user:"pm@morais.com", pw:"f77e1009d314a643764e256b94166cac8c7a1e1f0d0eaf70fc7b42ba0f16ead5"},mdir:{user:"mdirector@morais.com", pw:"839c3d21b339859d271462b23d56c3fc1056458aaf6862fb2f5d338e8244374a"},coo:{user:"coo@morais.com", pw:"886f2414081879da6e5473f93e06ae70440508d4c9495462ac24ed74765c89a1"},jmd:{user:"jmd@morais.com", pw:"05f7c602baca4767fac4ed6eb13bd6a5a4b44d4f8392db02dcc12ccba4e48002"},md:{user:"md@morais.com", pw:"155a330d172823abd6ef2735574fcc01470aefc08c0c0076a3dbc0cf0339681f"}};
+let ROLE = null;
 const NAV_INFO = {home:["Dashboard","Home"], work:[null, null], requests:["All requests","Requests"], projects:["Projects","Projects"], boards:["Mood boards","Boards"], new:["New project","New"]};
 
 /* ---------- The proposed workflow ---------- */
@@ -582,7 +686,7 @@ const STAGES = [
   {n:8, title:"Verify completion before handover", short:"Verification", owner:"Project Manager & site team", roles:["pm"], tone:"c-warn"},
   {n:9, title:"Hand over the flat to the customer", short:"Handed over", owner:"", roles:[], tone:"c-ok"}
 ];
-const SEATS = [["Customer","crm"],["Project Manager","pm"],["Senior Architect","arch"],["MEP Manager","mep"],["BDM","marketing"],["CRM","crm"],["Marketing Director","approver"],["COO","approver"],["JMD","approver"],["MD","approver"]];
+const SEATS = [["Customer","crm"],["Project Manager","pm"],["Senior Architect","arch"],["MEP Manager","mep"],["BDM","marketing"],["CRM","crm"],["Marketing Director","mdir"],["COO","coo"],["JMD","jmd"],["MD","md"]];
 // The client's four approved interior moods ("Four Moods, One Home"), all standard for the same apartment
 const BOARDS = [
   {id:"ivory", name:"Ivory & Walnut", price:0, sw:["#f4f4f2","#eceeee","#e6e5e1","#e1dfdb","#d8d8d8","#bdbdbd","#b08e6e","#1c1b1a"],
@@ -656,7 +760,9 @@ function newRequest(f, stage, items, extra = {}){
   REQUESTS.push(r); f.req = r;
   return r;
 }
-function addLog(r, text, who, d){ r.log.unshift({at:d == null ? TODAY : d, who:who || ROLES[ROLE].person + " (" + ROLES[ROLE].label + ")", text}); r.updated = d == null ? TODAY : d; }
+const meLabel = () => ROLES[ROLE].person === ROLES[ROLE].label ? ROLES[ROLE].label : `${ROLES[ROLE].person} (${ROLES[ROLE].label})`;
+const subLabel = k => ROLES[k].person === ROLES[k].label ? (ROLES[k].work === "Approvals" ? "Senior management" : "Morais Group") : ROLES[k].label;
+function addLog(r, text, who, d){ r.log.unshift({at:d == null ? TODAY : d, who:who || meLabel(), text}); r.updated = d == null ? TODAY : d; }
 const SEED = [["eden",101,4,7],["eden",203,2,0],["eden",305,3,0],["eden",402,5,0],["eden",504,1,0],["eden",206,6,0],["paradise",101,7,0],["paradise",302,8,0],["opal",104,4,3],["opal",207,2,0],["opal",401,7,0],["luxe",105,3,0],["luxe",309,5,0],["luxe",502,1,0],["luxe",207,8,0],["opal",306,9,0]];
 SEED.forEach(([pid, no, stage, appr], si) => {
   const f = FLATS[pid + "-" + no];
@@ -675,13 +781,20 @@ SEED.forEach(([pid, no, stage, appr], si) => {
   r.approvals.forEach((a, i) => { if (i < nAppr){ a.status = "approved"; a.at = t0 + 11 + Math.floor(i / 3); a.by = a.seat; } });
   if (stage > 4) addLog(r, "All ten approvals recorded", "Approval panel", t0 + 15);
   if (stage > 5){ r.payment = {paid:true, ref:"NEFT" + (hash(r.id) * 97), at:t0 + 18}; addLog(r, "Payment confirmed by Accounts", who("Lakshmi N","Accounts"), t0 + 18); }
-  if (stage > 6) addLog(r, "Released to site with approved drawings, quotation and scope", who("Project Manager","PM"), t0 + 19);
-  if (stage > 8){ r.handover = t0 + 30; addLog(r, "All items verified; flat handed over to the customer", who("Project Manager","PM"), t0 + 30); }
+  if (stage > 6) addLog(r, "Released to site with approved drawings, quotation and scope", "Project Manager", t0 + 19);
+  if (stage > 8){ r.handover = t0 + 30; addLog(r, "All items verified; flat handed over to the customer", "Project Manager", t0 + 30); }
   const OFF = [0, 0, 1, 5, 9, 15, 18, 19, 26, 30];
   r.stageAt = {}; for (let n = 1; n <= stage; n++) r.stageAt[n] = t0 + OFF[n];
 });
 
 /* ---------- Derived values ---------- */
+function seedNotes(){
+  REQUESTS.filter(r => r.stage < 9).sort((a, b) => (a.stageAt[a.stage] || 0) - (b.stageAt[b.stage] || 0)).forEach(r => {
+    const last = r.log[0] || {}, at = r.stage === 4 && apprCount(r) ? r.approvals[curSeatIdx(r) - 1].at : (r.stageAt[r.stage] || last.at || TODAY);
+    ownersOf(r).forEach(role => noteFor(r, role, last.who || "Morais team", at));
+  });
+  NOTES.forEach(n => { n.read = TODAY - n.at > 3; });
+}
 const P = id => PROJECTS.find(p => p.id === id);
 function quote(r){
   const live = r.items.filter(i => i.feasible !== false);
@@ -690,13 +803,21 @@ function quote(r){
   return {base, profit, board, total:base + profit + board};
 }
 const apprCount = r => r.approvals.filter(a => a.status === "approved").length;
-function canSeat(a){ return ROLE === "admin" || a.role === ROLE; }
+const curSeatIdx = r => r.approvals.findIndex(a => a.status !== "approved");
+function canSeat(a, r){ return r.stage === 4 && r.approvals[curSeatIdx(r)] === a && (ROLE === "admin" || a.role === ROLE); }
+/* Roles who hold the next step of a request */
+function ownersOf(r){
+  if (r.stage >= 9) return [];
+  if (r.stage === 4){ const s = r.approvals[curSeatIdx(r)]; return s ? [s.role] : []; }
+  if (r.stage === 2) return !r.board ? ["crm"] : ["arch","mep"];
+  return STAGES[r.stage - 1].roles.slice(0, r.stage === 5 ? 1 : 9);
+}
 function canStage(n){ return ROLE === "admin" || STAGES[n - 1].roles.includes(ROLE); }
 function myQueue(){
   return REQUESTS.filter(r => {
     if (r.stage >= 9) return false;
     if (ROLE === "admin") return true;
-    if (r.stage === 4) return r.approvals.some(a => a.status !== "approved" && a.role === ROLE);
+    if (r.stage === 4) return ownersOf(r).includes(ROLE);
     return STAGES[r.stage - 1].roles.includes(ROLE);
   });
 }
@@ -705,7 +826,7 @@ function nextAction(r){
     case 1: return "CRM to send the request for mood board and design";
     case 2: return !r.board ? "Customer to choose a mood board" : "Architecture and MEP to confirm feasibility and revise drawings";
     case 3: return "QS & Purchase to price the work";
-    case 4: return `${10 - apprCount(r)} approvals pending`;
+    case 4: { const s = r.approvals[curSeatIdx(r)]; return s ? `Waiting for ${s.seat} approval (${apprCount(r)} of 10 done)` : "Approvals complete"; }
     case 5: return "Accounts to confirm payment";
     case 6: return "Project Manager to release to site";
     case 7: { const d = r.items.filter(i => i.feasible !== false && i.exec === 2).length, t = r.items.filter(i => i.feasible !== false).length; return `Site work ${d} of ${t} items done`; }
@@ -713,6 +834,28 @@ function nextAction(r){
     default: return `Handed over ${r.handover ? fmt(r.handover) : ""}`;
   }
 }
+/* ---------- Notifications ---------- */
+let NOTES = [], NOTE_SEQ = 1;
+const personOf = (role, seat) => role === "crm" && seat === "Customer" ? "Jeeva (CRM, for the customer)" : ROLES[role].person === ROLES[role].label ? ROLES[role].label : `${ROLES[role].person} (${ROLES[role].label})`;
+const stepKey = r => r.stage === 4 ? "4:" + curSeatIdx(r) : String(r.stage);
+function noteFor(r, role, by, at){
+  const f = FLATS[r.pid + "-" + r.no], where = `${P(r.pid).name}, flat ${r.no}`;
+  let title, text;
+  if (r.stage === 4){ const s = r.approvals[curSeatIdx(r)]; title = s.seat === "Customer" ? "Customer confirmation required" : "Your approval is required"; text = `${s.seat === "Customer" ? "Record the customer's approval" : s.seat + " approval"} for ${r.id} (${where}). ${apprCount(r)} of 10 approvals done.`; }
+  else if (r.stage === 3 && /rejected/.test((r.log[0] || {}).text || "")) { title = "Quotation returned for revision"; text = `${r.id} (${where}): ${r.log[0].text}.`; }
+  else { title = "Your action is required"; text = `${r.id} (${where}): ${nextAction(r)}.`; }
+  NOTES.unshift({id:NOTE_SEQ++, to:role, rid:r.id, pid:r.pid, no:r.no, title, text, customer:f.customer ? f.customer.name : "", by, at:at == null ? TODAY : at, read:false});
+}
+/* Called after every action: if the request moved to someone else, tell them. */
+function notifyMove(r, before){
+  if (!r || stepKey(r) === before) return [];
+  const by = meLabel();
+  const to = ownersOf(r).filter(x => x !== ROLE);
+  to.forEach(role => noteFor(r, role, by));
+  return to;
+}
+const myNotes = () => NOTES.filter(n => ROLE === "admin" || n.to === ROLE);
+const unread = () => myNotes().filter(n => !n.read).length;
 function flatState(f){
   if (!f.customer) return ["st-avail", "Available"];
   if (!f.req) return ["st-booked", "Booked"];
@@ -731,13 +874,47 @@ function renderShell(active){
   const q = myQueue().length;
   const ini = ROLES[ROLE].person.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
   const icon = {home:ICONS.home, work:ICONS.work, requests:ICONS.requests, projects:ICONS.projects, boards:ICONS.boards, new:ICONS.plus};
-  $("#side").innerHTML = `<div class="logo" role="img" aria-label="Morais Group"></div><div class="prod">Planning cum CRM</div>
-    <div class="who"><span class="ava">${ini}</span><div><b>${esc(ROLES[ROLE].person)}</b><small>${esc(ROLES[ROLE].label)}</small></div></div>
+  const un = unread(), badge = un ? `<span class="cnt">${un}</span>` : "";
+  $("#side").innerHTML = `<div class="side-head"><div class="logo" role="img" aria-label="Morais Group"></div><button class="btn sm ico collapse-btn" type="button" data-act="collapse" aria-label="Collapse or expand the sidebar" title="Collapse or expand">${ICONS.chev}</button></div><div class="prod">Planning cum CRM</div>
+    <button class="who" type="button" data-act="profile" aria-haspopup="menu" title="Account"><span class="ava">${ini}</span><div><b>${esc(ROLES[ROLE].person)}</b><small>${esc(subLabel(ROLE))}</small></div><span class="caret">${ICONS.down}</span></button>
     <nav class="nav">${ROLES[ROLE].nav.map(k => `<a href="#${k}" ${k === active ? 'aria-current="page"' : ""}>${icon[k]}<span>${navLabel(k)}</span>${k === "work" && q ? `<span class="cnt">${q}</span>` : ""}</a>`).join("")}</nav>
-    <div class="side-foot"><button class="btn" type="button" data-act="theme" title="Switch theme">${ICONS.theme}<span>Switch theme</span></button><a class="btn" href="#login" title="Sign out">${ICONS.out}<span>Sign out</span></a></div>`;
-  $("#topbar").innerHTML = `<span class="logo" role="img" aria-label="Morais Group"></span><div class="who"><span class="ava">${ini}</span><div><b>${esc(ROLES[ROLE].person)}</b><small>${esc(ROLES[ROLE].label)}</small></div></div><div class="row"><button class="btn sm" type="button" data-act="theme" aria-label="Switch theme">${ICONS.theme}</button><a class="btn sm" href="#login" aria-label="Sign out">${ICONS.out}</a></div>`;
+    <div class="side-foot"><button class="btn" type="button" data-act="theme" title="Switch theme">${ICONS.theme}<span>Switch theme</span></button></div>`;
+  $("#topbar").innerHTML = `<span class="logo" role="img" aria-label="Morais Group"></span><button class="who" type="button" data-act="profile" aria-haspopup="menu"><span class="ava">${ini}</span><div><b>${esc(ROLES[ROLE].person)}</b><small>${esc(subLabel(ROLE))}</small></div><span class="caret">${ICONS.down}</span></button><div class="row"><button class="btn sm bell-btn${un ? " has" : ""}" type="button" data-act="bell" aria-label="Notifications">${ICONS.bell}${badge}</button><button class="btn sm" type="button" data-act="theme" aria-label="Switch theme">${ICONS.theme}</button></div>`;
+  const page = active === "projects" && /^#(flat|project)-/.test(location.hash) ? "Projects" : navLabel(active in NAV_INFO ? active : "home");
+  $("#deskbar").innerHTML = `<div class="db-title"><b>${esc(page)}</b><span class="live"><i></i>Live as of ${fmt(TODAY)}</span></div>
+    <div class="db-right"><button class="db-bell${un ? " has" : ""}" type="button" data-act="bell" aria-haspopup="dialog" aria-label="Notifications${un ? ", " + un + " unread" : ""}">${ICONS.bell}<span class="lbl">Notifications</span>${badge}</button>
+    <button class="db-ava" type="button" data-act="profile" aria-haspopup="menu" title="${esc(ROLES[ROLE].person)}"><span class="ava">${ini}</span></button></div>`;
   $("#bottomNav").innerHTML = ROLES[ROLE].nav.map(k => `<a href="#${k}" ${k === active ? 'aria-current="page"' : ""}>${icon[k]}<span>${navShort(k)}</span>${k === "work" && q ? `<span class="cnt">${q}</span>` : ""}</a>`).join("");
 }
+
+/* ---------- Pop-up menus (notifications, account) ---------- */
+function closePop(){ const o = $("#pop"); if (o) o.remove(); document.removeEventListener("keydown", closePop.k); }
+function openPop(btn, html){
+  const was = $("#pop") && $("#pop").dataset.for === btn.dataset.act + (btn.closest("#topbar") ? "t" : "s"); closePop(); if (was) return;
+  const o = document.createElement("div"); o.id = "pop"; o.className = "pop glass"; o.dataset.for = btn.dataset.act + (btn.closest("#topbar") ? "t" : "s"); o.innerHTML = html; document.body.appendChild(o);
+  const b = btn.getBoundingClientRect(), w = Math.min(btn.dataset.act === "bell" ? 360 : 260, innerWidth - 16);
+  o.style.width = w + "px";
+  let left = b.left; if (left + w > innerWidth - 8) left = Math.max(8, b.right - w); 
+  o.style.left = left + "px";
+  const hgt = o.offsetHeight; let top = b.bottom + 6; if (top + hgt > innerHeight - 8) top = Math.max(8, Math.min(b.top - hgt - 6, innerHeight - hgt - 8));
+  o.style.top = top + "px";
+  closePop.k = e => { if (e.key === "Escape") closePop(); }; document.addEventListener("keydown", closePop.k);
+  const f = o.querySelector("button,a"); if (f) f.focus({preventScroll:true});
+}
+document.addEventListener("pointerdown", e => { const o = $("#pop"); if (o && !o.contains(e.target) && !e.target.closest('[data-act="bell"],[data-act="profile"]')) closePop(); });
+window.addEventListener("resize", closePop);
+function notesHTML(){
+  const list = myNotes().slice(0, 30), un = unread();
+  return `<div class="pop-h"><b>Notifications</b>${un ? `<button class="lnk" type="button" data-act="readAll">Mark all as read</button>` : ""}</div>
+  ${list.length ? `<div class="notes">${list.map(n => `<button class="note${n.read ? "" : " new"}" type="button" data-act="note" data-n="${n.id}"><span class="dot"></span><span class="nb"><b>${esc(n.title)}</b><span>${esc(n.text)}</span><small>Pending with: ${ROLE === "admin" ? esc(personOf(n.to)) : "you"}${n.by ? ` · from ${esc(n.by)}` : ""} · ${n.at === TODAY ? "today" : fmtS(n.at)}</small></span></button>`).join("")}</div>` : `<div class="empty">You're all caught up.</div>`}`;
+}
+function profileHTML(){
+  const ini = ROLES[ROLE].person.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+  return `<div class="prof"><span class="ava">${ini}</span><div><b>${esc(ROLES[ROLE].person)}</b><small>${esc(subLabel(ROLE))} · ${esc(USERS[ROLE].user)}</small></div></div>
+  <div class="menu"><button type="button" data-act="theme">${ICONS.theme}<span>Switch theme</span></button><button type="button" data-act="resetDemo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Reset demo data</span></button><button type="button" class="out" data-act="signout">${ICONS.out}<span>Sign out</span></button></div>`;
+}
+function confirmReset(){}
+function signOut(){ SIGNED_IN = false; ROLE = null; try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {} closePop(); if (location.hash !== "#login") location.hash = "login"; else render(); toast("You have signed out"); }
 
 /* ---------- Views ---------- */
 function viewLogin(){
@@ -745,12 +922,11 @@ function viewLogin(){
     <div class="login-copy"><div class="logo" role="img" aria-label="Morais Group"></div><h2>Every request, approved and delivered.</h2><p>Planning cum CRM: from the customer's request to a verified handover.</p></div>
     <form class="lcard" id="loginForm" novalidate>
       <h1>Welcome back</h1><p class="sub">Sign in once. You'll see the work for your role.</p>
-      <label class="f" for="lgEmail">Email or employee ID</label><input id="lgEmail" type="text" autocomplete="username" placeholder="name@company.com">
-      <label class="f" for="lgPass">Password</label><input id="lgPass" type="password" autocomplete="current-password" placeholder="Your password">
-      <label class="f" for="lgRole">Demo: sign in as</label>
-      <select id="lgRole">${Object.entries(ROLES).map(([k, v]) => `<option value="${k}" ${k === "crm" ? "selected" : ""}>${esc(v.label)} (${esc(v.person)})</option>`).join("")}</select>
+      <label class="f" for="lgUser">Email</label><input id="lgUser" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="name@morais.com" required>
+      <label class="f" for="lgPass">Password</label><div class="pw"><input id="lgPass" type="password" autocomplete="current-password" placeholder="Your password" required><button class="pw-eye" type="button" id="pwEye" aria-label="Show password">${ICONS.eye}</button></div>
+      <p class="lerr" id="lgErr" role="alert" hidden></p>
       <button class="btn primary" type="submit">Sign in</button>
-      <p class="demo">In the real app the role comes from the user's account; this picker is only for the demo.</p>
+      <p class="demo">Forgot your password? Ask the Admin to reset it.</p>
     </form></div>`;
 }
 function reqRowsHTML(list, opts = {}){
@@ -768,7 +944,7 @@ function viewHome(){
   const kp = [["Open requests", open.length, "Across " + plural(PROJECTS.length, "project")], ["Awaiting approvals", by(4).length, "Ten sign-offs each"], ["Awaiting payment", by(5).length, inr(by(5).reduce((a, r) => a + quote(r).total, 0))], ["On site", by(6).length + by(7).length + by(8).length, "Released for execution"], ["Handed over", by(9).length, "All items verified"]];
   const recent = REQUESTS.flatMap(r => r.log.map(l => ({...l, r}))).sort((a, b) => b.at - a.at).slice(0, 7);
   const hr = new Date().getHours(), greet = hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
-  return `<header class="page-head"><div><span class="live"><i></i>Live as of ${fmt(TODAY)}</span><h1>${greet}${/^(Admin|Senior|Project)/.test(ROLES[ROLE].person) ? "" : ", " + esc(ROLES[ROLE].person.replace(/^Ar\. /, "").split(" ")[0])}</h1><p class="sub">${ROLES[ROLE].label} view. You have <b>${plural(mine.length, "request")}</b> waiting for you.</p></div>
+  return `<header class="page-head"><div><span class="live"><i></i>Live as of ${fmt(TODAY)}</span><h1>${greet}${ROLES[ROLE].formal ? "" : ", " + esc(ROLES[ROLE].person.replace(/^Ar\. /, "").split(" ")[0])}</h1><p class="sub">${ROLES[ROLE].label} view. You have <b>${plural(mine.length, "request")}</b> waiting for you.</p></div>
     <div class="actions">${ROLE === "crm" || ROLE === "admin" ? `<a class="btn primary" href="#projects">${ICONS.plus}Log a customer request</a>` : ""}<a class="btn" href="#work">${ICONS.work}${esc(ROLES[ROLE].work)}</a></div></header>
   <section class="kpis">${kp.map(([l, v, s]) => `<div class="glass kpi"><span>${l}</span><b>${v}</b><small>${esc(s)}</small></div>`).join("")}</section>
   <section class="glass panel"><h2>Request pipeline</h2><p class="hint">Every customer request moves through the eight steps of the proposal. Tap a card to open the flat.</p>
@@ -857,7 +1033,7 @@ function stagePanel(r){
     body = `<p class="hint">Scope, drawings and quotation go to the panel. Work stays on hold until all ten approve. A rejection sends it back to quotation.</p>
       ${custApproved ? "" : `<div class="confirm ${r.sheet ? "sent" : ""}"><div><b>${r.sheet ? `Requirement sheet v${r.sheet.count} shared ${fmtS(r.sheet.at)}` : "Customer confirmation first"}</b><p>${r.sheet ? "Record the customer's approval once they return the signed sheet, or download a new version if anything changed." : "Download the requirement sheet and give it to the customer to check their mood board, changes and quotation before you record their approval."}</p></div>${sheetBtn(r.sheet ? "btn" : "btn primary")}</div>`}
       <div class="row" style="margin-bottom:10px"><b>${n} of 10 approved</b><span class="bar" style="flex:1;min-width:120px"><i style="--w:${n * 10}%"></i></span></div>
-      <div class="seats">${r.approvals.map((a, i) => `<div class="seat"><div><b>${esc(a.seat)}</b><small>${a.status === "approved" ? `Approved ${fmtS(a.at)}` : a.status === "rejected" ? "Rejected" : a.seat === "Customer" ? (r.sheet ? `Sheet v${r.sheet.count} shared ${fmtS(r.sheet.at)}` : "Recorded by CRM") : "Pending"}</small></div>${a.status === "approved" ? `<span class="chip c-ok">Approved</span>` : canSeat(a) ? `<div class="row" style="gap:6px"><button class="btn sm good" data-act="approve" data-i="${i}">Approve</button><button class="btn sm bad" data-act="reject" data-i="${i}">Reject</button></div>` : `<span class="chip c-muted">Pending</span>`}</div>`).join("")}</div>
+      <div class="seats">${r.approvals.map((a, i) => { const turn = r.stage === 4 && i === curSeatIdx(r); return `<div class="seat${turn ? " turn" : ""}"><div><b>${i + 1}. ${esc(a.seat)}</b><small>${a.status === "approved" ? `Approved ${fmtS(a.at)}` : a.status === "rejected" ? "Rejected" : turn && !(a.seat === "Customer" && r.sheet) ? `Now with ${esc(personOf(a.role, a.seat))}` : a.seat === "Customer" ? (r.sheet ? `Sheet v${r.sheet.count} shared ${fmtS(r.sheet.at)}` : "Recorded by CRM") : "Waiting for earlier approvals"}</small></div>${a.status === "approved" ? `<span class="chip c-ok">Approved</span>` : canSeat(a, r) ? `<div class="row" style="gap:6px"><button class="btn sm good" data-act="approve" data-i="${i}">Approve</button><button class="btn sm bad" data-act="reject" data-i="${i}">Reject</button></div>` : `<span class="chip ${turn ? "c-warn" : "c-muted"}">${turn ? "Their turn" : "Pending"}</span>`}</div>`; }).join("")}</div>
       <div style="margin-top:14px">${quoteHTML(r)}</div>`;
   } else if (s === 5){
     body = `<p class="hint">CRM follows up with the customer; Accounts confirms the payment is received.</p>${quoteHTML(r)}
@@ -925,8 +1101,16 @@ document.addEventListener("click", e => {
   const go = e.target.closest("[data-go]"); if (go){ location.hash = go.dataset.go; return; }
   const a = e.target.closest("[data-act]"); if (!a) return;
   const act = a.dataset.act, f = curReq(), r = f && f.req, it = r && r.items.find(x => x.id === +a.dataset.i);
-  const done = msg => { if (msg) toast(msg); render(); };
+  const before = r ? stepKey(r) : null;
+  const done = msg => { const to = notifyMove(r, before); if (to.length) msg = (msg ? msg + ". " : "") + `Notified ${to.map(x => personOf(x, r.stage === 4 ? r.approvals[curSeatIdx(r)].seat : "")).join(", ")}`; if (msg) toast(msg); render(); };
   switch (act){
+    case "bell": openPop(a, notesHTML()); return;
+    case "profile": openPop(a, profileHTML()); return;
+    case "note": { const n = NOTES.find(x => x.id === +a.dataset.n); if (n){ n.read = true; closePop(); $("#nbanner").classList.remove("show"); location.hash = `flat-${n.pid}-${n.no}`; render(); } return; }
+    case "readAll": myNotes().forEach(n => { n.read = true; }); closePop(); render(); return;
+    case "signout": closePop(); signOut(); return;
+    case "resetDemo": closePop(); if (confirmReset.armed){ resetDemo(); } else { confirmReset.armed = true; toast("Tap Reset demo data again to clear all changes in every tab"); setTimeout(() => { confirmReset.armed = false; }, 4000); } return;
+    case "collapse": { const c = !document.body.classList.contains("collapsed"); document.body.classList.toggle("collapsed", c); try { localStorage.setItem("crm-side", c ? "1" : "0"); } catch (e) {} return; }
     case "theme": { const root = document.documentElement, dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; root.dataset.theme = dark ? "light" : "dark"; return; }
     case "book": { const n = $("#bkName").value.trim(); if (!n){ toast("Enter the customer's name."); return; } f.customer = {name:n, phone:$("#bkPhone").value || "9800000000", booked:Math.round(new Date($("#bkDate").value).getTime() / DAY) || TODAY}; return done("Booking recorded"); }
     case "newReq": { const nr = newRequest(f, 1, []); nr.created = TODAY; addLog(nr, "Request opened"); return done("Request " + nr.id + " opened"); }
@@ -1252,10 +1436,58 @@ const trackBtn = () => `<button class="btn" type="button" data-act="track"><svg 
 
 
 let SIGNED_IN = false;
+seedNotes();
+/* ---------- Shared data across tabs ----------
+   Requests, approvals and notifications are kept in the browser's storage, so every tab of this
+   site sees the same data and updates live. Who is signed in is kept per tab. */
+const STORE_KEY = "morais-crm-data-v2", SESSION_KEY = "morais-crm-session";
+function saveState(){
+  try {
+    const s = JSON.stringify({PROJECTS, FLATS:Object.fromEntries(Object.entries(FLATS).map(([k, f]) => [k, {...f, req:f.req ? f.req.id : null}])), REQUESTS, NOTES, NOTE_SEQ, REQ_SEQ});
+    if (s !== saveState.last){ saveState.last = s; localStorage.setItem(STORE_KEY, s); }
+  } catch (e) {}
+}
+function loadState(raw){
+  try {
+    const d = JSON.parse(raw); if (!d || !Array.isArray(d.REQUESTS)) return false;
+    PROJECTS = d.PROJECTS; REQUESTS.splice(0, REQUESTS.length, ...d.REQUESTS);
+    Object.keys(FLATS).forEach(k => delete FLATS[k]);
+    Object.entries(d.FLATS).forEach(([k, f]) => { const r = f.req ? REQUESTS.find(x => x.id === f.req) : null; FLATS[k] = {...f}; if (r) FLATS[k].req = r; else delete FLATS[k].req; });
+    NOTES = d.NOTES || []; NOTE_SEQ = d.NOTE_SEQ || 1; REQ_SEQ = d.REQ_SEQ || REQ_SEQ;
+    saveState.last = raw; return true;
+  } catch (e) { return false; }
+}
+try { const raw = localStorage.getItem(STORE_KEY); if (!(raw && loadState(raw))) saveState(); } catch (e) {}
+try { const s = sessionStorage.getItem(SESSION_KEY); if (s && USERS[s]){ ROLE = s; SIGNED_IN = true; } } catch (e) {}
+window.addEventListener("storage", e => {
+  if (e.key === STORE_KEY && e.newValue === null){ location.reload(); return; }
+  if (e.key !== STORE_KEY || !e.newValue) return;
+  const before = SIGNED_IN ? unread() : 0;
+  if (!loadState(e.newValue)) return;
+  if (SIGNED_IN){
+    const n = unread();
+    if (n > before){ const top = myNotes().find(x => !x.read); if (top) showBanner(top); }
+    const el = document.activeElement, typing = el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && !el.closest("#loginForm");
+    const pop = $("#pop"), popFor = pop && pop.dataset.for;
+    if (typing) renderShell(render.lastActive || "home"); else render();
+    if (popFor && popFor[0] === "b"){ const btn = document.querySelector(popFor.endsWith("t") ? '#topbar [data-act="bell"]' : '#deskbar [data-act="bell"]'); if (btn) openPop(btn, notesHTML()); }
+  }
+});
+function showBanner(n){
+  const b = $("#nbanner");
+  b.innerHTML = `<span class="nb-ic">${ICONS.bell}</span><div class="nb-t"><b>${esc(n.title)}</b><span>${esc(n.text)}</span></div><button class="btn sm primary" type="button" data-act="note" data-n="${n.id}">View</button><button class="nb-x" type="button" aria-label="Dismiss">×</button>`;
+  b.hidden = false; b.classList.remove("show"); void b.offsetWidth; b.classList.add("show");
+  b.querySelector(".nb-x").onclick = () => { b.classList.remove("show"); };
+  clearTimeout(showBanner.t); showBanner.t = setTimeout(() => b.classList.remove("show"), 7000);
+}
+function resetDemo(){ try { localStorage.removeItem(STORE_KEY); } catch (e) {} location.reload(); }
 function render(){
   const h = (location.hash || "").replace(/^#/, "") || "login";
   const [key, a1, a2] = h.split("-");
+  if (key === "login" && SIGNED_IN){ SIGNED_IN = false; ROLE = null; try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {} }
   if (!SIGNED_IN && key !== "login" && key !== "track"){ location.hash = "login"; return; }
+  closePop();
+  saveState();
   document.body.classList.toggle("auth", key === "login");
   document.body.classList.toggle("public", key === "track");
   REQUESTS.forEach(r => { r.stageAt = r.stageAt || {}; if (!r.stageAt[r.stage]) r.stageAt[r.stage] = TODAY; });
@@ -1273,14 +1505,30 @@ function render(){
   else if (key === "new") html = viewNew();
   else html = viewHome();
   v.innerHTML = html;
-  if (key !== "login" && key !== "track") renderShell(key === "flat" || key === "project" ? "projects" : key);
+  if (key !== "login" && key !== "track"){ render.lastActive = key === "flat" || key === "project" ? "projects" : key; renderShell(render.lastActive); }
   if (same) { [...v.children].forEach(c => c.style.animation = "none"); window.scrollTo(0, y); } else window.scrollTo(0, 0);
   render.last = h;
   if (key === "login"){
-    $("#loginForm").addEventListener("submit", ev => { ev.preventDefault(); ROLE = $("#lgRole").value; SIGNED_IN = true; toast(`Signed in as ${ROLES[ROLE].label}`); location.hash = "home"; });
+    $("#pwEye").addEventListener("click", () => { const i = $("#lgPass"), show = i.type === "password"; i.type = show ? "text" : "password"; $("#pwEye").setAttribute("aria-label", show ? "Hide password" : "Show password"); });
+    $("#loginForm").addEventListener("submit", async ev => {
+      ev.preventDefault();
+      const err = m => { const e = $("#lgErr"); e.textContent = m; e.hidden = false; $("#loginForm").classList.remove("shake"); void $("#loginForm").offsetWidth; $("#loginForm").classList.add("shake"); };
+      const u = $("#lgUser").value.trim().toLowerCase(), pw = $("#lgPass").value;
+      if (!u || !pw) return err("Enter your email and password.");
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(u)) return err("Enter your full email, for example name@morais.com.");
+      const role = Object.keys(USERS).find(k => USERS[k].user === u);
+      let hex = "";
+      try { const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("morais-crm|" + u + "|" + pw)); hex = [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+      catch (e) { return err("Sign-in needs a secure (https) connection."); }
+      if (!role || USERS[role].pw !== hex){ $("#lgPass").value = ""; return err("Incorrect email or password."); }
+      ROLE = role; SIGNED_IN = true; try { sessionStorage.setItem(SESSION_KEY, role); } catch (e) {}
+      const n = unread(); toast(`Welcome, ${ROLES[ROLE].formal ? ROLES[ROLE].label : ROLES[ROLE].person.replace(/^Ar\. /, "").split(" ")[0]}.${n ? ` You have ${plural(n, "new notification")}.` : ""}`);
+      location.hash = "home";
+    });
   }
 }
 window.addEventListener("hashchange", render);
+try { if (localStorage.getItem("crm-side") === "1") document.body.classList.add("collapsed"); } catch (e) {}
 render();
 </script>
 </body>
